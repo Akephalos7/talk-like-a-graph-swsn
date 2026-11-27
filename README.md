@@ -1,16 +1,20 @@
-# Talk Like a Graph — Milestone 2
+# Talk Like a Graph — Final project (M1–M6)
 
 **Course:** Semantic Web and Social Networks  
 **Team:** Ozan Polat and Baris Surmelioglu  
-**Milestone:** Dataset Selection and Exploratory Data Analysis (9 November 2026)
+**Status:** M5/M6 combined final deliverables complete, 27 November 2026. Instructor submission and assessment remain separate.
 
-This project prepares network datasets for later experiments comparing three text encodings (edge lists, adjacency lists and natural-language descriptions) with small language models. **Milestone 2 covers EDA only; no LLM results are reported.**
+This project evaluates four lossless graph-to-text encodings and two prompt styles on direct edge-existence queries using Qwen2.5-0.5B-Instruct. It includes the M2 exploratory analysis, M3 preprocessing, 96 M4 predictions and 256 M5 predictions; M6 documents the final direction-aware trade-off. See the combined final deliverables below.
+
+**Quick final delivery links:** [Presentation (PowerPoint)](reports/SWSN_M5_M6_Final_Presentation.pptx) · [Draft report](reports/M5_Draft_Technical_Report.pdf) · [Final report](reports/M6_Final_Technical_Report.pdf) · [Speaking script](reports/SWSN_M5_M6_Speaking_Script.pdf) · [Completed forms](reports/SWSN_M5_M6_Completed_Forms.pdf) · [Kanban PDF](reports/SWSN_M5_M6_Kanban.pdf) · [Code description](docs/M56_CODE_DESCRIPTION.md).
+
+## Milestone 2 background
 
 ## Datasets
 
 | Dataset | Nodes | Edges | Type | Source |
 |---|---:|---:|---|---|
-| Facebook Social Circles | 4,039 | 88,234 | Undirected | [Stanford SNAP](https://snap.stanford.edu/data/ego-Facebook.html) |
+| Facebook Social Circles | 4,039 | 88,234 | Undirected | [Stanford SNAP](https://snap.stanford.edu/data/egonets-Facebook.html) |
 | Email-Eu-core | 1,005 | 25,571 | Directed | [Stanford SNAP](https://snap.stanford.edu/data/email-Eu-core.html) |
 | Erdős–Rényi (ER) | 300 | 1,613 | Undirected | NetworkX |
 | Barabási–Albert (BA) | 300 | 891 | Undirected | NetworkX |
@@ -66,7 +70,7 @@ To save plots in the Jupyter notebook itself after the datasets have been downlo
 ## References
 
 1. Fatemi et al. (ICLR 2024), [*Talk Like a Graph: Encoding Graphs for Large Language Models*](https://arxiv.org/abs/2310.04560).
-2. McAuley & Leskovec (NeurIPS 2012), [*Learning to Discover Social Circles in Ego Networks*](https://snap.stanford.edu/data/ego-Facebook.html).
+2. McAuley & Leskovec (NeurIPS 2012), [*Learning to Discover Social Circles in Ego Networks*](https://snap.stanford.edu/data/egonets-Facebook.html).
 3. Yin et al. (KDD 2017), [*Local Higher-order Graph Clustering*](https://snap.stanford.edu/data/email-Eu-core.html).
 
 ## Milestones 3–4 (updated 19 November 2026)
@@ -100,9 +104,13 @@ The second iteration has been completed and archived: **32 balanced, paired SNAP
 
 ```bash
 python -m pip install -r requirements-m56.txt
-python m56.py --mode check
-python m56.py --mode llm --device cpu --batch-size 8
-python m56_analyze.py
+python -m unittest discover -s tests -v
+python m56.py --mode check --out results/m56_check
+python m56.py --mode llm --device cpu --batch-size 8 --out results/m56_reproduction
+python m56_analyze.py --results-dir results/m56_reproduction --figures-dir figures/m56_reproduction
 ```
 
 M5 CPU bfloat16 batch timing is not directly comparable to M4 RTX 3050 timing. The original M4 data are preserved. Raw SNAP archives and Qwen weights are downloaded, not included. See the code description for safe reproduction in a separate output directory.
+
+
+**Archive-only verification (no model download):** run `python -m unittest discover -s tests -v` then `python m56_analyze.py` to verify the 256 archived rows and regenerate its tables and plots. The reproduction commands above preserve original inference evidence. Review [acceptance and reproduction notes](docs/M56_FINAL_CHECK.md).

@@ -22,8 +22,8 @@ def paired(d,a,b,cond='encoding'):
     z=d.pivot(index='question_id',columns=cond,values='correct')
     a_only=int((z[a]&~z[b]).sum());b_only=int((z[b]&~z[a]).sum())
     return {'a':a,'b':b,'a_only':a_only,'b_only':b_only,'p_exact':float(binomtest(a_only,a_only+b_only).pvalue) if a_only+b_only else 1.0}
-def analyze(root):
-    out=root/'results/m56';fig=root/'figures/m56';fig.mkdir(parents=True,exist_ok=True)
+def analyze(root, results_dir=None, figures_dir=None):
+    out=results_dir or root/'results/m56';fig=figures_dir or root/'figures/m56';fig.mkdir(parents=True,exist_ok=True)
     m4=validate(pd.read_csv(root/'results/m34/llm_predictions.csv'),['question_id','encoding'],96)
     m5=validate(pd.read_csv(out/'llm_predictions.csv'),['question_id','encoding','style'],256)
     assert (m5.groupby(['style','encoding','truth']).size()==16).all()
@@ -72,4 +72,4 @@ def analyze(root):
     plot('snap_cost',direction)
     print(tc.to_string(index=False));print(pd.DataFrame(pairs).to_string(index=False))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args();analyze(a.root)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--results-dir',type=Path);p.add_argument('--figures-dir',type=Path);a=p.parse_args();analyze(a.root,a.results_dir,a.figures_dir)

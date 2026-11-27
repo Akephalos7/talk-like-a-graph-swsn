@@ -14,6 +14,7 @@ from swsn_m2.pipeline import load_real_graphs
 ROOT=Path(__file__).resolve().parent
 SEED=2027
 MODEL='Qwen/Qwen2.5-0.5B-Instruct'
+MODEL_REVISION='7ae557604adf67be50417f59c2c2f167def9a775'
 
 def sample(g,n,seed):
     rng=random.Random(seed); ug=g.to_undirected() if g.is_directed() else g
@@ -85,10 +86,11 @@ def run(out,model_path,device,batch_size):
     costs,q=bank();costs.to_csv(out/'snap_encoding_costs.csv',index=False)
     q.to_csv(out/'question_bank.csv',index=False)
     synthetic(out)
-    tok=AutoTokenizer.from_pretrained(model_path)
+    model_kwargs={"revision":MODEL_REVISION} if model_path==MODEL else {}
+    tok=AutoTokenizer.from_pretrained(model_path,**model_kwargs)
     tok.padding_side='left';tok.pad_token=tok.eos_token
     dtype=torch.float16 if device=='cuda' else torch.bfloat16
-    model=AutoModelForCausalLM.from_pretrained(model_path,dtype=dtype).to(device).eval()
+    model=AutoModelForCausalLM.from_pretrained(model_path,dtype=dtype,**model_kwargs).to(device).eval()
     print('Loaded',MODEL,device,str(dtype),flush=True)
     texts=[tok.apply_chat_template([{'role':'system','content':'Use only the given graph. Return yes or no.'},{'role':'user','content':r.prompt}],tokenize=False,add_generation_prompt=True) for r in q.itertuples()]
     lengths=[len(x) for x in tok(texts,add_special_tokens=False)['input_ids']]
@@ -116,7 +118,7 @@ def run(out,model_path,device,batch_size):
         print(f'{len(rows)}/{len(q)} responses, batch {elapsed:.2f}s',flush=True)
     df=pd.DataFrame(rows);assert len(df)==len(q) and not df.duplicated(['question_id','encoding','style']).any()
     df.to_csv(out/'llm_predictions.csv',index=False)
-    config=dict(seed=SEED,model=MODEL,device=device,dtype=str(dtype),batch_size=batch_size,torch=torch.__version__,transformers=__import__('transformers').__version__,networkx=nx.__version__,max_new_tokens=5,raw_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'data/raw').glob('*.gz')})
+    config=dict(seed=SEED,model=MODEL,model_source=str(model_path),model_revision=MODEL_REVISION if model_path==MODEL else None,device=device,dtype=str(dtype),batch_size=batch_size,torch=torch.__version__,transformers=__import__('transformers').__version__,networkx=nx.__version__,max_new_tokens=5,raw_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'data/raw').glob('*.gz')})
     (out/'run_config.json').write_text(json.dumps(config,indent=2))
     summarize(out)
 def summarize(out):

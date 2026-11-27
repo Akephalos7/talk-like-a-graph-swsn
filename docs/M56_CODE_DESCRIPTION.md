@@ -20,11 +20,12 @@
 From repository root with Python 3.12 (PowerShell or Linux):
 ```bash
 python -m pip install -r requirements-m56.txt
-python m56.py --mode check
-python m56.py --mode llm --device cpu --batch-size 8
-python m56_analyze.py
+python -m unittest discover -s tests -v
+python m56.py --mode check --out results/m56_check
+python m56.py --mode llm --device cpu --batch-size 8 --out results/m56_reproduction
+python m56_analyze.py --results-dir results/m56_reproduction --figures-dir figures/m56_reproduction
 ```
-Run the checks without LLM inference using `--mode check`. The LLM command downloads SNAP and Qwen weights if missing. For a local CUDA-enabled installation use `--device cuda --batch-size 1` to reduce memory consumption; its latency and precision are not directly comparable to the CPU run. Use `--model /path/to/local/model` for a cached model. Existing M5 result files are overwritten only in the specified output directory: use `--out results/m56_reproduction` if a separate run is desired. Analysis of archived results uses the fixed `results/m56/` path. Re-run on a copy before replacing the archive.
+Run the checks without LLM inference using `--mode check`. The LLM command downloads SNAP and Qwen weights if missing. For a local CUDA-enabled installation use `--device cuda --batch-size 1` to reduce memory consumption; its latency and precision are not directly comparable to the CPU run. Use `--model /path/to/local/model` for a cached model. Existing M5 result files are overwritten only in the specified output directory: use `--out results/m56_reproduction` if a separate run is desired. Analysis defaults to archived results; `--results-dir` and `--figures-dir` select separate reproduction outputs. The default Qwen repository revision is pinned to the recorded revision; external local models remain the caller’s responsibility. The archive-only test requires no model download or raw SNAP files. Re-run in a separate directory to preserve the archive.
 
 ## Data and evaluation
 

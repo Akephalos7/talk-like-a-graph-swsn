@@ -13,4 +13,6 @@ Team: Ozan Polat and Baris Surmelioglu. Planned allocation; completion indicates
 | Joint speaking notes and combined presentation | Both | Done | presentation and speaking script |
 | Rehearse and submit to instructor | Both | Ready to do | Actual submission and grading not recorded |
 
-Allocation: three primary work packages per person plus shared presentation/submission. 
+Allocation: three primary work packages per person plus shared presentation/submission.
+
+All seven deliverable work packages were ready on 27 November 2026. The planned joint early presentation and submission is this week, subject to instructor confirmation; the published deadlines remain 14 December 2026 and 11–18 January 2027. The intended owner allocation is a responsibility and review plan, not a claim of individual authorship. 
