@@ -76,3 +76,33 @@ To save plots in the Jupyter notebook itself after the datasets have been downlo
 - [Project management](docs/M34_Kanban.md)
 
 The initial real LLM experiment is completed: 24 paired questions per encoding, 96 predictions; compact adjacency reduces mean prompt tokens by 20.68% relative to standard adjacency. See the results note for accuracy and latency caveats.
+
+## Milestones 5–6 — combined final delivery (27 November 2026)
+
+The second iteration has been completed and archived: **32 balanced, paired SNAP questions × 4 encodings × 2 prompts = 256 real Qwen responses**. Eight local subgraphs from Facebook and Email-Eu-core are stratified by size (12 and 25). The new synthetic stress test verifies 240/240 exact graph round trips; 32/32 SNAP encodings also passed.
+
+### Main outcomes
+
+- M4 compact: 14/24 correct, 946 mean input tokens; adjacency: 13/24 correct, 1,193 tokens.
+- M5 neutral compact: 17/32 correct, 577 mean tokens; standard adjacency: 18/32, 727 tokens.
+- Direction-adaptive neutral rule (compact on Facebook, adjacency on Email): 18/32, 571 tokens, **21.5% fewer tokens with identical correctness** relative to adjacency on the same questions.
+- Neutral prompts showed strong yes bias; verification changed answer frequencies but did not reliably improve accuracy. The study does not establish an LLM reasoning improvement or generalization beyond this small test.
+
+### Deliverables and reproduction
+
+- [M5 draft technical report](reports/M5_Draft_Technical_Report.pdf)
+- [M6 final technical report](reports/M6_Final_Technical_Report.pdf)
+- [Combined final presentation](reports/SWSN_M5_M6_Final_Presentation.pdf)
+- [Code description and reproduction instructions](docs/M56_CODE_DESCRIPTION.md)
+- [Executed results notebook](notebooks/M5_M6_Results.ipynb)
+- [Kanban](docs/M56_Kanban.md)
+- [Raw second-iteration predictions](results/m56/llm_predictions.csv), [final comparison](results/m56/final_comparison.csv), [configuration](results/m56/run_config.json)
+
+```bash
+python -m pip install -r requirements-m56.txt
+python m56.py --mode check
+python m56.py --mode llm --device cpu --batch-size 8
+python m56_analyze.py
+```
+
+M5 CPU bfloat16 batch timing is not directly comparable to M4 RTX 3050 timing. The original M4 data are preserved. Raw SNAP archives and Qwen weights are downloaded, not included. See the code description for safe reproduction in a separate output directory.

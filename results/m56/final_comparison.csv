@@ -1,0 +1,11 @@
+style,encoding,n,correct,accuracy,tokens,yes_rate,invalid
+neutral,adaptive,32,18,0.5625,570.59375,0.9375,0
+neutral,adjacency,32,18,0.5625,726.84375,0.9375,0
+neutral,compact,32,17,0.53125,576.71875,0.96875,0
+neutral,edge_list,32,18,0.5625,905.84375,0.5625,0
+neutral,natural,32,18,0.5625,1297.21875,0.6875,0
+verify,adaptive,32,14,0.4375,605.59375,0.4375,0
+verify,adjacency,32,17,0.53125,761.84375,0.53125,0
+verify,compact,32,15,0.46875,611.71875,0.40625,0
+verify,edge_list,32,17,0.53125,940.84375,0.53125,0
+verify,natural,32,16,0.5,1332.21875,0.5,0

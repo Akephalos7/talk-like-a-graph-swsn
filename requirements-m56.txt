@@ -1,0 +1,4 @@
+-r requirements-m34.txt
+scipy>=1.11,<2
+transformers==4.57.6
+torch>=2.4,<3

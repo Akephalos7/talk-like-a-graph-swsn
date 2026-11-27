@@ -1,0 +1,37 @@
+# Code description and reproduction
+
+## Repository layout
+
+| Path | Role |
+|---|---|
+| `swsn_m2/pipeline.py` | Official SNAP loading, count checks, EDA and sampling utilities |
+| `m34.py` | Original four graph encodings, inverse decoder, graph normalization and M4 pilot/LLM evaluation |
+| `m56.py` | M5 fixed-seed paired SNAP benchmark, neutral/verification prompts, synthetic stress checks, generation and summaries |
+| `m56_analyze.py` | M4/M5 result validation, condition breakdown, direction-adaptive comparison, exact paired tests and plots |
+| `notebooks/M5_M6_Results.ipynb` | Executed results review with data validation |
+| `results/m34/` | Archived first iteration on RTX 3050; original files preserved |
+| `results/m56/` | Question bank, original predictions, settings and derived tables |
+| `figures/m56/` | Generated plots |
+| `reports/` | Draft and final technical reports |
+| `docs/M56_Kanban.md` | Team allocation and evidence |
+
+## Run
+
+From repository root with Python 3.12 (PowerShell or Linux):
+```bash
+python -m pip install -r requirements-m56.txt
+python m56.py --mode check
+python m56.py --mode llm --device cpu --batch-size 8
+python m56_analyze.py
+```
+Run the checks without LLM inference using `--mode check`. The LLM command downloads SNAP and Qwen weights if missing. For a local CUDA-enabled installation use `--device cuda --batch-size 1` to reduce memory consumption; its latency and precision are not directly comparable to the CPU run. Use `--model /path/to/local/model` for a cached model. Existing M5 result files are overwritten only in the specified output directory: use `--out results/m56_reproduction` if a separate run is desired. Analysis of archived results uses the fixed `results/m56/` path. Re-run on a copy before replacing the archive.
+
+## Data and evaluation
+
+The official raw Facebook and Email-Eu-core files are downloaded into `data/raw/`; they are not committed. For graph QA, loops are removed and nodes remapped to contiguous sorted integer IDs. A seed-controlled BFS on the weak/undirected graph identifies local neighborhoods; the original induced graph retains direction. Two examples per network and size (12, 25) produce eight distinct subgraphs, four queries each with balanced labels. Every question is paired across four representations and two prompt conditions. The question bank includes exact prompts and labels. An inverse decoder checks every encoding against its graph's node and edge sets. Sixty synthetic graphs (four families, three sizes, five seeds) test cost and exact reconstruction separately.
+
+Pretrained Qwen2.5-0.5B-Instruct receives chat-formatted input, greedy generation, maximum five output tokens and a strict yes/no parser; invalid predictions count as errors. CPU bfloat16 was used for iteration two; timing is wall-clock duration divided by batch size, not isolated question latency. Input length is measured without padding using the actual model tokenizer. A direction-adaptive rule (compact for undirected graphs, standard adjacency for directed graphs) is evaluated by selecting corresponding paired predictions, not by running an additional model.
+
+## Outputs and checks
+
+`llm_predictions.csv` is the source of truth. `llm_predictions_partial.csv` is updated after batches and is not valid evidence of a complete benchmark. `run_config.json` captures model settings, software and raw data hashes. `llm_summary.csv`, dataset/size/label breakdowns, `final_comparison.csv` and `paired_tests.csv` are derived, not hand-entered. Analysis validates 256 condition rows, matching ground truth, balanced labels and unique keys. An exact two-sided binomial test on discordant pairs is descriptive (queries clustered within graphs, multiple comparisons not adjusted). No training or fine-tuning takes place in the Qwen runs. 

@@ -1,0 +1,241 @@
+family,n,sample,edges,encoding,bytes,lexical_units,roundtrip
+ER,12,0,8,edge_list,112,74,True
+ER,12,0,8,adjacency,151,97,True
+ER,12,0,8,natural,329,91,True
+ER,12,0,8,compact,162,75,True
+ER,12,1,14,edge_list,158,110,True
+ER,12,1,14,adjacency,181,119,True
+ER,12,1,14,natural,537,139,True
+ER,12,1,14,compact,186,93,True
+ER,12,2,7,edge_list,102,68,True
+ER,12,2,7,adjacency,143,93,True
+ER,12,2,7,natural,292,83,True
+ER,12,2,7,compact,153,70,True
+ER,12,3,10,edge_list,126,86,True
+ER,12,3,10,adjacency,159,104,True
+ER,12,3,10,natural,397,107,True
+ER,12,3,10,compact,166,79,True
+ER,12,4,11,edge_list,138,92,True
+ER,12,4,11,adjacency,169,108,True
+ER,12,4,11,natural,436,115,True
+ER,12,4,11,compact,181,87,True
+ER,25,0,53,edge_list,569,370,True
+ER,25,0,53,adjacency,579,340,True
+ER,25,0,53,natural,2001,477,True
+ER,25,0,53,compact,434,230,True
+ER,25,1,50,edge_list,536,352,True
+ER,25,1,50,adjacency,552,328,True
+ER,25,1,50,natural,1887,453,True
+ER,25,1,50,compact,419,221,True
+ER,25,2,48,edge_list,524,340,True
+ER,25,2,48,adjacency,546,321,True
+ER,25,2,48,natural,1821,437,True
+ER,25,2,48,compact,421,223,True
+ER,25,3,52,edge_list,559,364,True
+ER,25,3,52,adjacency,571,336,True
+ER,25,3,52,natural,1964,469,True
+ER,25,3,52,compact,433,228,True
+ER,25,4,51,edge_list,553,358,True
+ER,25,4,51,adjacency,569,333,True
+ER,25,4,51,natural,1931,461,True
+ER,25,4,51,compact,439,232,True
+ER,50,0,217,edge_list,2234,1404,True
+ER,50,0,217,adjacency,2041,1121,True
+ER,50,0,217,natural,8094,1839,True
+ER,50,0,217,compact,1301,689,True
+ER,50,1,214,edge_list,2213,1386,True
+ER,50,1,214,adjacency,2026,1109,True
+ER,50,1,214,natural,7992,1815,True
+ER,50,1,214,compact,1274,674,True
+ER,50,2,219,edge_list,2257,1416,True
+ER,50,2,219,adjacency,2060,1129,True
+ER,50,2,219,natural,8171,1855,True
+ER,50,2,219,compact,1303,690,True
+ER,50,3,236,edge_list,2415,1518,True
+ER,50,3,236,adjacency,2184,1197,True
+ER,50,3,236,natural,8788,1991,True
+ER,50,3,236,compact,1366,721,True
+ER,50,4,228,edge_list,2353,1470,True
+ER,50,4,228,adjacency,2138,1165,True
+ER,50,4,228,natural,8510,1927,True
+ER,50,4,228,compact,1338,705,True
+BA,12,0,20,edge_list,207,146,True
+BA,12,0,20,adjacency,218,143,True
+BA,12,0,20,natural,748,187,True
+BA,12,0,20,compact,197,99,True
+BA,12,1,20,edge_list,207,146,True
+BA,12,1,20,adjacency,218,143,True
+BA,12,1,20,natural,748,187,True
+BA,12,1,20,compact,201,102,True
+BA,12,2,20,edge_list,208,146,True
+BA,12,2,20,adjacency,219,143,True
+BA,12,2,20,natural,749,187,True
+BA,12,2,20,compact,206,105,True
+BA,12,3,20,edge_list,207,146,True
+BA,12,3,20,adjacency,218,143,True
+BA,12,3,20,natural,748,187,True
+BA,12,3,20,compact,201,102,True
+BA,12,4,20,edge_list,207,146,True
+BA,12,4,20,adjacency,218,143,True
+BA,12,4,20,natural,748,187,True
+BA,12,4,20,compact,201,102,True
+BA,25,0,46,edge_list,489,328,True
+BA,25,0,46,adjacency,513,312,True
+BA,25,0,46,natural,1732,421,True
+BA,25,0,46,compact,381,204,True
+BA,25,1,46,edge_list,490,328,True
+BA,25,1,46,adjacency,514,312,True
+BA,25,1,46,natural,1733,421,True
+BA,25,1,46,compact,378,201,True
+BA,25,2,46,edge_list,487,328,True
+BA,25,2,46,adjacency,511,312,True
+BA,25,2,46,natural,1730,421,True
+BA,25,2,46,compact,377,201,True
+BA,25,3,46,edge_list,486,328,True
+BA,25,3,46,adjacency,510,312,True
+BA,25,3,46,natural,1729,421,True
+BA,25,3,46,compact,373,198,True
+BA,25,4,46,edge_list,487,328,True
+BA,25,4,46,adjacency,511,312,True
+BA,25,4,46,natural,1730,421,True
+BA,25,4,46,compact,377,201,True
+BA,50,0,96,edge_list,1035,678,True
+BA,50,0,96,adjacency,1084,637,True
+BA,50,0,96,natural,3628,871,True
+BA,50,0,96,compact,706,384,True
+BA,50,1,96,edge_list,1030,678,True
+BA,50,1,96,adjacency,1079,637,True
+BA,50,1,96,natural,3623,871,True
+BA,50,1,96,compact,706,384,True
+BA,50,2,96,edge_list,1041,678,True
+BA,50,2,96,adjacency,1090,637,True
+BA,50,2,96,natural,3634,871,True
+BA,50,2,96,compact,721,393,True
+BA,50,3,96,edge_list,1030,678,True
+BA,50,3,96,adjacency,1079,637,True
+BA,50,3,96,natural,3623,871,True
+BA,50,3,96,compact,682,369,True
+BA,50,4,96,edge_list,1036,678,True
+BA,50,4,96,adjacency,1085,637,True
+BA,50,4,96,natural,3629,871,True
+BA,50,4,96,compact,726,396,True
+SBM,12,0,11,edge_list,136,92,True
+SBM,12,0,11,adjacency,167,108,True
+SBM,12,0,11,natural,434,115,True
+SBM,12,0,11,compact,187,93,True
+SBM,12,1,7,edge_list,101,68,True
+SBM,12,1,7,adjacency,140,92,True
+SBM,12,1,7,natural,291,83,True
+SBM,12,1,7,compact,152,70,True
+SBM,12,2,11,edge_list,132,92,True
+SBM,12,2,11,adjacency,163,108,True
+SBM,12,2,11,natural,430,115,True
+SBM,12,2,11,compact,171,84,True
+SBM,12,3,10,edge_list,124,86,True
+SBM,12,3,10,adjacency,161,106,True
+SBM,12,3,10,natural,395,107,True
+SBM,12,3,10,compact,160,76,True
+SBM,12,4,12,edge_list,144,98,True
+SBM,12,4,12,adjacency,171,111,True
+SBM,12,4,12,natural,469,123,True
+SBM,12,4,12,compact,182,89,True
+SBM,25,0,50,edge_list,540,352,True
+SBM,25,0,50,adjacency,556,328,True
+SBM,25,0,50,natural,1891,453,True
+SBM,25,0,50,compact,430,230,True
+SBM,25,1,56,edge_list,592,388,True
+SBM,25,1,56,adjacency,596,352,True
+SBM,25,1,56,natural,2105,501,True
+SBM,25,1,56,compact,444,239,True
+SBM,25,2,53,edge_list,577,370,True
+SBM,25,2,53,adjacency,587,340,True
+SBM,25,2,53,natural,2009,477,True
+SBM,25,2,53,compact,450,239,True
+SBM,25,3,57,edge_list,610,394,True
+SBM,25,3,57,adjacency,612,356,True
+SBM,25,3,57,natural,2150,509,True
+SBM,25,3,57,compact,446,238,True
+SBM,25,4,69,edge_list,714,466,True
+SBM,25,4,69,adjacency,692,404,True
+SBM,25,4,69,natural,2578,605,True
+SBM,25,4,69,compact,507,271,True
+SBM,50,0,207,edge_list,2149,1344,True
+SBM,50,0,207,adjacency,1976,1081,True
+SBM,50,0,207,natural,7739,1759,True
+SBM,50,0,207,compact,1252,669,True
+SBM,50,1,220,edge_list,2280,1422,True
+SBM,50,1,220,adjacency,2081,1133,True
+SBM,50,1,220,natural,8221,1863,True
+SBM,50,1,220,compact,1318,704,True
+SBM,50,2,226,edge_list,2337,1458,True
+SBM,50,2,226,adjacency,2126,1157,True
+SBM,50,2,226,natural,8440,1911,True
+SBM,50,2,226,compact,1336,713,True
+SBM,50,3,218,edge_list,2251,1410,True
+SBM,50,3,218,adjacency,2056,1125,True
+SBM,50,3,218,natural,8138,1847,True
+SBM,50,3,218,compact,1299,694,True
+SBM,50,4,223,edge_list,2310,1440,True
+SBM,50,4,223,adjacency,2105,1145,True
+SBM,50,4,223,natural,8332,1887,True
+SBM,50,4,223,compact,1312,698,True
+Directed ER,12,0,22,edge_list,226,158,True
+Directed ER,12,0,22,adjacency,167,109,True
+Directed ER,12,0,22,natural,667,181,True
+Directed ER,12,0,22,compact,220,115,True
+Directed ER,12,1,26,edge_list,258,182,True
+Directed ER,12,1,26,adjacency,176,115,True
+Directed ER,12,1,26,natural,779,209,True
+Directed ER,12,1,26,compact,241,129,True
+Directed ER,12,2,15,edge_list,165,116,True
+Directed ER,12,2,15,adjacency,147,97,True
+Directed ER,12,2,15,natural,466,132,True
+Directed ER,12,2,15,compact,187,95,True
+Directed ER,12,3,25,edge_list,252,176,True
+Directed ER,12,3,25,adjacency,174,114,True
+Directed ER,12,3,25,natural,753,202,True
+Directed ER,12,3,25,compact,233,124,True
+Directed ER,12,4,23,edge_list,232,164,True
+Directed ER,12,4,23,adjacency,164,110,True
+Directed ER,12,4,23,natural,693,188,True
+Directed ER,12,4,23,compact,223,120,True
+Directed ER,25,0,100,edge_list,987,652,True
+Directed ER,25,0,100,adjacency,545,328,True
+Directed ER,25,0,100,natural,2988,753,True
+Directed ER,25,0,100,compact,610,342,True
+Directed ER,25,1,107,edge_list,1064,694,True
+Directed ER,25,1,107,adjacency,581,342,True
+Directed ER,25,1,107,natural,3205,802,True
+Directed ER,25,1,107,compact,646,356,True
+Directed ER,25,2,109,edge_list,1090,706,True
+Directed ER,25,2,109,adjacency,588,346,True
+Directed ER,25,2,109,natural,3271,816,True
+Directed ER,25,2,109,compact,653,360,True
+Directed ER,25,3,112,edge_list,1114,724,True
+Directed ER,25,3,112,adjacency,601,352,True
+Directed ER,25,3,112,natural,3355,837,True
+Directed ER,25,3,112,compact,666,366,True
+Directed ER,25,4,98,edge_list,977,640,True
+Directed ER,25,4,98,adjacency,548,324,True
+Directed ER,25,4,98,natural,2938,739,True
+Directed ER,25,4,98,compact,613,338,True
+Directed ER,50,0,438,edge_list,4353,2730,True
+Directed ER,50,0,438,adjacency,2053,1129,True
+Directed ER,50,0,438,natural,13114,3169,True
+Directed ER,50,0,438,compact,2118,1143,True
+Directed ER,50,1,430,edge_list,4278,2682,True
+Directed ER,50,1,430,adjacency,2026,1113,True
+Directed ER,50,1,430,natural,12879,3113,True
+Directed ER,50,1,430,compact,2091,1127,True
+Directed ER,50,2,437,edge_list,4352,2724,True
+Directed ER,50,2,437,adjacency,2057,1127,True
+Directed ER,50,2,437,natural,13093,3162,True
+Directed ER,50,2,437,compact,2122,1141,True
+Directed ER,50,3,433,edge_list,4293,2700,True
+Directed ER,50,3,433,adjacency,2035,1119,True
+Directed ER,50,3,433,natural,12954,3134,True
+Directed ER,50,3,433,compact,2100,1133,True
+Directed ER,50,4,433,edge_list,4307,2700,True
+Directed ER,50,4,433,adjacency,2036,1119,True
+Directed ER,50,4,433,natural,12968,3134,True
+Directed ER,50,4,433,compact,2101,1133,True

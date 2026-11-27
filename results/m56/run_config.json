@@ -1,0 +1,20 @@
+{
+  "seed": 2027,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "dtype": "torch.bfloat16",
+  "batch_size": 8,
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.6",
+  "networkx": "3.7",
+  "max_new_tokens": 5,
+  "raw_sha256": {
+    "email-Eu-core.txt.gz": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f",
+    "email-Eu-core-department-labels.txt.gz": "e5abe5b4581a480032a63adcf2576c161785f45692642c6ebb0b1276f0f33669",
+    "facebook_combined.txt.gz": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7"
+  },
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "model_weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "python": "3.12.14",
+  "run_date": "2026-11-27"
+}

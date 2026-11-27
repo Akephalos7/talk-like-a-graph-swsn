@@ -1,0 +1,10 @@
+iteration,style,a,b,a_only,b_only,p_exact
+M4,original,compact,adjacency,1,0,1.0
+M5,neutral,compact,adjacency,0,1,1.0
+M5,neutral,adaptive,adjacency,0,0,1.0
+M5,verify,compact,adjacency,1,3,0.625
+M5,verify,adaptive,adjacency,0,3,0.25
+M5,adjacency,verify,neutral,6,7,1.0
+M5,compact,verify,neutral,8,10,0.8145294189453125
+M5,edge_list,verify,neutral,3,4,1.0
+M5,natural,verify,neutral,4,6,0.75390625

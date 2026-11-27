@@ -1,0 +1,17 @@
+style,encoding,family,questions,accuracy,mean_prompt_tokens,mean_amortized_s,invalid,yes_rate
+neutral,adjacency,Email-Eu-core (SNAP),16,0.625,614.4375,0.7651014626249975,0,0.875
+neutral,adjacency,Facebook (SNAP),16,0.5,839.25,1.1175822158750037,0,1.0
+neutral,compact,Email-Eu-core (SNAP),16,0.5625,626.6875,0.774830021531244,0,0.9375
+neutral,compact,Facebook (SNAP),16,0.5,526.75,0.6382928001562505,0,1.0
+neutral,edge_list,Email-Eu-core (SNAP),16,0.625,1017.9375,1.414532153249997,0,0.125
+neutral,edge_list,Facebook (SNAP),16,0.5,793.75,0.9829982526875014,0,1.0
+neutral,natural,Email-Eu-core (SNAP),16,0.625,1408.6875,2.1262029373750053,0,0.375
+neutral,natural,Facebook (SNAP),16,0.5,1185.75,1.6787336798437416,0,1.0
+verify,adjacency,Email-Eu-core (SNAP),16,0.5,649.4375,0.8145503176250024,0,0.125
+verify,adjacency,Facebook (SNAP),16,0.5625,874.25,1.081528487906251,0,0.9375
+verify,compact,Email-Eu-core (SNAP),16,0.5625,661.6875,0.8045599287187493,0,0.0625
+verify,compact,Facebook (SNAP),16,0.375,561.75,0.7097107925625039,0,0.75
+verify,edge_list,Email-Eu-core (SNAP),16,0.5625,1052.9375,1.4046014793749997,0,0.1875
+verify,edge_list,Facebook (SNAP),16,0.5,828.75,0.9685938929999978,0,0.875
+verify,natural,Email-Eu-core (SNAP),16,0.5,1443.6875,2.1093182293125032,0,0.125
+verify,natural,Facebook (SNAP),16,0.5,1220.75,1.7092406204062522,0,0.875
