@@ -10,7 +10,7 @@ Team: Ozan Polat and Baris Surmelioglu. Planned allocation; completion indicates
 | Analyse direction-specific costs and result interpretation | Ozan | Done | final_comparison.csv, figures/m56 |
 | Reproducibility, code documentation, test checks | Baris | Done | M56_CODE_DESCRIPTION.md, requirements-m56.txt |
 | Draft report, final report, figures and references | Ozan | Done | reports/M5_Draft_Technical_Report.pdf, reports/M6_Final_Technical_Report.pdf |
-| Joint speaking notes and combined presentation | Both | Done | presentation and speaking script |
+| Combined final presentation | Both | Done | combined final slide deck |
 | Rehearse and submit to instructor | Both | Ready to do | Actual submission and grading not recorded |
 
 Allocation: three primary work packages per person plus shared presentation/submission.

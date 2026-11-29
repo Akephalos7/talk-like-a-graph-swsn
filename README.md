@@ -6,7 +6,7 @@
 
 This project evaluates four lossless graph-to-text encodings and two prompt styles on direct edge-existence queries using Qwen2.5-0.5B-Instruct. It includes the M2 exploratory analysis, M3 preprocessing, 96 M4 predictions and 256 M5 predictions; M6 documents the final direction-aware trade-off. See the combined final deliverables below.
 
-**Quick final delivery links:** [Presentation (PowerPoint)](reports/SWSN_M5_M6_Final_Presentation.pptx) · [Draft report](reports/M5_Draft_Technical_Report.pdf) · [Final report](reports/M6_Final_Technical_Report.pdf) · [Speaking script](reports/SWSN_M5_M6_Speaking_Script.pdf) · [Completed forms](reports/SWSN_M5_M6_Completed_Forms.pdf) · [Kanban PDF](reports/SWSN_M5_M6_Kanban.pdf) · [Code description](docs/M56_CODE_DESCRIPTION.md).
+**Quick final delivery links:** [Presentation (PowerPoint)](reports/SWSN_M5_M6_Final_Presentation.pptx) · [Draft report](reports/M5_Draft_Technical_Report.pdf) · [Final report](reports/M6_Final_Technical_Report.pdf) · [Completed forms](reports/SWSN_M5_M6_Completed_Forms.pdf) · [Kanban PDF](reports/SWSN_M5_M6_Kanban.pdf) · [Code description](docs/M56_CODE_DESCRIPTION.md).
 
 ## Milestone 2 background
 
@@ -113,4 +113,4 @@ python m56_analyze.py --results-dir results/m56_reproduction --figures-dir figur
 M5 CPU bfloat16 batch timing is not directly comparable to M4 RTX 3050 timing. The original M4 data are preserved. Raw SNAP archives and Qwen weights are downloaded, not included. See the code description for safe reproduction in a separate output directory.
 
 
-**Archive-only verification (no model download):** run `python -m unittest discover -s tests -v` then `python m56_analyze.py` to verify the 256 archived rows and regenerate its tables and plots. The reproduction commands above preserve original inference evidence. Review [acceptance and reproduction notes](docs/M56_FINAL_CHECK.md).
+**Archive-only verification (no model download):** run `python -m unittest discover -s tests -v` then `python m56_analyze.py` to verify the 256 archived rows and regenerate its tables and plots. The reproduction commands above preserve original inference evidence.
