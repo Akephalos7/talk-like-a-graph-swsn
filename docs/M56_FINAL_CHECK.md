@@ -8,7 +8,7 @@ The completed project was independently checked from a fresh clone of the public
 | M5 presentation | [Combined presentation](../reports/SWSN_M5_M6_Final_Presentation.pptx) and [PDF](../reports/SWSN_M5_M6_Final_Presentation.pdf) |
 | M5 draft report | [Draft technical report](../reports/M5_Draft_Technical_Report.pdf) (introduction, related work, datasets, method, setup, results, conclusions, sources and figures) |
 | M5 management | [Kanban](M56_Kanban.md) and [PDF](../reports/SWSN_M5_M6_Kanban.pdf) |
-| M6 final presentation | Same combined 14-slide deck with [speaking notes](../reports/SWSN_M5_M6_Speaking_Script.pdf) |
+| M6 final presentation | Same combined 15-slide deck with [speaking notes](../reports/SWSN_M5_M6_Speaking_Script.pdf); slide 10 compares accuracy and mean prompt tokens for every encoding and the direction-adaptive rule under both prompts. |
 | M6 final technical report | [Eight-page final report](../reports/M6_Final_Technical_Report.pdf) with references, tables, pipeline diagram, experimental figures and limitations |
 | M6 final code | [Experiment](../m56.py), [analysis](../m56_analyze.py), [requirements](../requirements-m56.txt), [code description](M56_CODE_DESCRIPTION.md), [executed notebook](../notebooks/M5_M6_Results.ipynb) |
 | Reproduction | [Offline tests](../tests/test_m56_archive.py) plus fixed-seed graph sampling, model revision, raw SNAP hashes and documented commands |
