@@ -1,0 +1,11 @@
+style,encoding,questions,correct,accuracy,mean_prompt_tokens,yes_rate,invalid
+neutral,adaptive,32,15,0.46875,5947.5625,0.84375,0
+neutral,adjacency,32,15,0.46875,8735.6875,0.84375,0
+neutral,compact,32,15,0.46875,5949.1875,0.84375,0
+neutral,edge_list,32,15,0.46875,10991.8125,0.84375,0
+neutral,natural,32,15,0.46875,15900.1875,0.96875,0
+verify,adaptive,32,16,0.5,5982.5625,0.875,0
+verify,adjacency,32,16,0.5,8770.6875,0.875,0
+verify,compact,32,16,0.5,5984.1875,0.8125,0
+verify,edge_list,32,17,0.53125,11026.8125,0.78125,0
+verify,natural,32,16,0.5,15935.1875,0.875,0

@@ -2,9 +2,9 @@
 
 **Course:** Semantic Web and Social Networks  
 **Team:** Ozan Polat and Baris Surmelioglu  
-**Status:** M5/M6 combined final deliverables complete, 27 November 2026. Instructor submission and assessment remain separate.
+**Status:** M5/M6 combined final deliverables updated with the 50/100-node scaling extension, 30 November 2026. Instructor submission and assessment remain separate.
 
-This project evaluates four lossless graph-to-text encodings and two prompt styles on direct edge-existence queries using Qwen2.5-0.5B-Instruct. It includes the M2 exploratory analysis, M3 preprocessing, 96 M4 predictions and 256 M5 predictions; M6 documents the final direction-aware trade-off. See the combined final deliverables below.
+This project evaluates four lossless graph-to-text encodings and two prompt styles on direct edge-existence queries using Qwen2.5-0.5B-Instruct. It includes the M2 exploratory analysis, M3 preprocessing, 96 M4 predictions and 512 M5 predictions (256 core + 256 scaling); M6 documents the final direction-aware trade-off. See the combined final deliverables below.
 
 **Quick final delivery links:** [Presentation (PowerPoint)](reports/SWSN_M5_M6_Final_Presentation.pptx) · [Draft report](reports/M5_Draft_Technical_Report.pdf) · [Final report](reports/M6_Final_Technical_Report.pdf) · [Completed forms](reports/SWSN_M5_M6_Completed_Forms.pdf) · [Kanban PDF](reports/SWSN_M5_M6_Kanban.pdf) · [Code description](docs/M56_CODE_DESCRIPTION.md).
 
@@ -83,14 +83,23 @@ The initial real LLM experiment is completed: 24 paired questions per encoding, 
 
 ## Milestones 5–6 — combined final delivery (27 November 2026)
 
-The second iteration has been completed and archived: **32 balanced, paired SNAP questions × 4 encodings × 2 prompts = 256 real Qwen responses**. Eight local subgraphs from Facebook and Email-Eu-core are stratified by size (12 and 25). The new synthetic stress test verifies 240/240 exact graph round trips; 32/32 SNAP encodings also passed.
+The second iteration has been completed and archived: **64 balanced, paired SNAP questions × 4 encodings × 2 prompts = 512 real Qwen responses** across the core 12/25-node run (256) and the additional 50/100-node scaling run (256). Sixteen local subgraphs across Facebook and Email-Eu-core cover four sizes, with two graphs per dataset and size. The synthetic stress test verifies 240/240 exact graph round trips; 64/64 SNAP encodings also passed.
 
-### Main outcomes
+### Core experiment outcomes (12/25 nodes)
 
 - M4 compact: 14/24 correct, 946 mean input tokens; adjacency: 13/24 correct, 1,193 tokens.
 - M5 neutral compact: 17/32 correct, 577 mean tokens; standard adjacency: 18/32, 727 tokens.
 - Direction-adaptive neutral rule (compact on Facebook, adjacency on Email): 18/32, 571 tokens, **21.5% fewer tokens with identical correctness** relative to adjacency on the same questions.
 - Neutral prompts showed strong yes bias; verification changed answer frequencies but did not reliably improve accuracy. The study does not establish an LLM reasoning improvement or generalization beyond this small test.
+
+### Scaling outcomes (50 and 100 nodes)
+
+| Graph size | Standard adjacency (neutral) | Direction-adaptive (neutral) | Mean token saving |
+|---|---:|---:|---:|
+| 50 | 6/16; 4,010.75 tokens | 6/16; 2,778.75 tokens | 30.7% |
+| 100 | 9/16; 13,460.625 tokens | 9/16; 9,116.375 tokens | 32.3% |
+
+Verification prompts also yielded equal accuracy for adaptive and adjacency (8/16 at each size); see the complete [size-specific comparison](results/m56_scaling/comparison_by_size.csv) for all four encodings and the derived adaptive rule under both prompt styles. The scaling sample shows token savings with equal observed correctness relative to adjacency, not a general accuracy guarantee. The 50-node neutral accuracy is below the balanced 50% constant-answer baseline; at 100 nodes, always-compact is essentially tied with adaptive in both cost and correctness. The largest full prompt was 29,225 tokens; no truncation. The recorded extension reused exact token prefixes on CPU bfloat16; timing is not directly comparable to M4 or core M5.
 
 ### Deliverables and reproduction
 
@@ -98,9 +107,10 @@ The second iteration has been completed and archived: **32 balanced, paired SNAP
 - [M6 final technical report](reports/M6_Final_Technical_Report.pdf)
 - [Combined final presentation](reports/SWSN_M5_M6_Final_Presentation.pdf)
 - [Code description and reproduction instructions](docs/M56_CODE_DESCRIPTION.md)
-- [Executed results notebook](notebooks/M5_M6_Results.ipynb)
+- [Executed core results notebook](notebooks/M5_M6_Results.ipynb) and [executed scaling notebook](notebooks/M5_M6_Scaling_Results.ipynb)
 - [Kanban](docs/M56_Kanban.md)
-- [Raw second-iteration predictions](results/m56/llm_predictions.csv), [final comparison](results/m56/final_comparison.csv), [configuration](results/m56/run_config.json)
+- [Scaling predictions](results/m56_scaling/llm_predictions.csv), [complete comparisons](results/m56_scaling/comparison_by_size.csv), [configuration](results/m56_scaling/run_config.json), [full compressed question bank](results/m56_scaling/question_bank.csv.gz)
+- [Raw core second-iteration predictions](results/m56/llm_predictions.csv), [final comparison](results/m56/final_comparison.csv), [configuration](results/m56/run_config.json)
 
 ```bash
 python -m pip install -r requirements-m56.txt
@@ -108,9 +118,11 @@ python -m unittest discover -s tests -v
 python m56.py --mode check --out results/m56_check
 python m56.py --mode llm --device cpu --batch-size 8 --out results/m56_reproduction
 python m56_analyze.py --results-dir results/m56_reproduction --figures-dir figures/m56_reproduction
+python m56_scale_cached.py --out results/scaling_reproduction
 ```
 
 M5 CPU bfloat16 batch timing is not directly comparable to M4 RTX 3050 timing. The original M4 data are preserved. Raw SNAP archives and Qwen weights are downloaded, not included. See the code description for safe reproduction in a separate output directory.
 
 
-**Archive-only verification (no model download):** run `python -m unittest discover -s tests -v` then `python m56_analyze.py` to verify the 256 archived rows and regenerate its tables and plots. The reproduction commands above preserve original inference evidence.
+**Archive-only verification (no model download):** run `python -m unittest discover -s tests -v` then `python m56_analyze.py` to verify both 256-row archives and regenerate the core tables and plots. The reproduction commands above preserve original inference evidence.
+

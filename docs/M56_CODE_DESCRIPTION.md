@@ -36,3 +36,23 @@ Pretrained Qwen2.5-0.5B-Instruct receives chat-formatted input, greedy generatio
 ## Outputs and checks
 
 `llm_predictions.csv` is the source of truth. `llm_predictions_partial.csv` is updated after batches and is not valid evidence of a complete benchmark. `run_config.json` captures model settings, software and raw data hashes. `llm_summary.csv`, dataset/size/label breakdowns, `final_comparison.csv` and `paired_tests.csv` are derived, not hand-entered. Analysis validates 256 condition rows, matching ground truth, balanced labels and unique keys. An exact two-sided binomial test on discordant pairs is descriptive (queries clustered within graphs, multiple comparisons not adjusted). No training or fine-tuning takes place in the Qwen runs. 
+
+
+
+## Size-scaling extension (50 and 100 nodes)
+
+The additional benchmark repeats the paired protocol at 50 and 100 nodes: eight new real subgraphs, 32 balanced questions, four encodings and two prompt styles (256 additional predictions). The two M5 archives therefore contain 512 generated responses, 64 individual questions and 64/64 perfect real representation round trips. The 240 synthetic reconstruction checks are unchanged. Do not conflate the original 12/25-node results with the scaling set.
+
+- `m56_scale.py`: independent sampling, question construction, uncached inference, checks and result aggregation.
+- `m56_scale_cached.py`: recorded CPU bfloat16 implementation that reuses each graph/encoding group's exact common token prefix. Each individual prompt's remaining suffix and greedy generation use its complete context; no truncation. Three cached/uncached smoke-test outputs matched; timing is not comparable with the core run.
+- `results/m56_scaling/`: raw predictions, compressed full prompt bank, semantic checks, configuration, size/dataset-specific summaries.
+- `notebooks/M5_M6_Scaling_Results.ipynb`: executed archive verification and comparisons.
+- `figures/m56_scaling/scaling_neutral.png`: measured scaling results.
+
+Run the recorded implementation from the repository root (CPU, substantial memory/time for the largest prompts):
+
+```bash
+python m56_scale_cached.py --out results/scaling_reproduction
+```
+
+The directly evaluated uncached alternative is `python m56_scale.py --device cpu --batch-size 1 --out results/scaling_uncached`. Use fresh output directories. The archive-only test validates the 256 new predictions independently of the original archive and requires no model download. Full prompt tokens are counted before any padding/cache reuse; generation is limited to five tokens. Accuracy results are descriptive; the sampling and model limitations remain.
